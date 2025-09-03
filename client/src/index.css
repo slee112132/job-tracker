@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@layer base {
+    /* keep your global control style if you like */
+    input, select, textarea {
+      @apply font-medium bg-slate-900 text-white placeholder:text-white/60 caret-white
+             border border-slate-700 rounded-lg px-3 py-2
+             ring-1 ring-slate-700 shadow-inner
+             focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent;
+    }
+  
+    /* 🔒 Force dark styling specifically for date/time inputs */
+    input[type="date"],
+    input[type="time"],
+    input[type="datetime-local"] {
+      @apply appearance-none bg-slate-900 text-white border-slate-700;
+      color-scheme: dark;                 /* makes pickers/icons render for dark fields */
+    }
+  
+    /* Make the calendar/clock icon visible on dark bg (Chrome/Safari) */
+    input[type="date"]::-webkit-calendar-picker-indicator,
+    input[type="time"]::-webkit-calendar-picker-indicator,
+    input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+      opacity: .85;
+    }
+  
+    /* Ensure the inline “value” text parts are white in WebKit */
+    input[type="date"]::-webkit-datetime-edit,
+    input[type="time"]::-webkit-datetime-edit,
+    input[type="datetime-local"]::-webkit-datetime-edit {
+      color: #fff;
+    }
+  }
+  
+/* Keep the app light UI; inputs will render dark controls correctly */
+:root { color-scheme: light; }
+
+@layer base {
+  /* Make all form controls consistent and readable on dark fields */
+  input, select, textarea {
+    @apply font-medium bg-slate-900 text-white placeholder:text-white/60 caret-white
+           border border-slate-700 rounded-lg px-3 py-2
+           ring-1 ring-slate-700 shadow-inner
+           focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent;
+    color-scheme: dark; /* ensures date/time pickers render light icons */
+  }
+
+  /* Improve search inputs too */
+  input[type="search"] {
+    @apply bg-slate-900 text-white placeholder:text-white/60;
+  }
+
+  /* Make datetime picker icon visible on dark bg (WebKit) */
+  input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    opacity: .85;
+  }
+}
