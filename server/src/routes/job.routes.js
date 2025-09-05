@@ -1,4 +1,3 @@
-// server/src/routes/job.routes.js
 import { Router } from 'express';
 import mongoose from 'mongoose';
 import { z } from 'zod';
@@ -7,10 +6,9 @@ import Job from '../models/Job.js';
 const router = Router();
 const STATUSES = ['Applied', 'Interview', 'Offer', 'Rejected'];
 
-// ---------- helpers ----------
 const asOptionalDate = z.preprocess(
   (v) => {
-    if (v === '' || v == null) return undefined; // "", null, undefined -> undefined
+    if (v === '' || v == null) return undefined;
     const d = new Date(v);
     return Number.isNaN(d.getTime()) ? undefined : d;
   },
@@ -34,7 +32,7 @@ function isId(id = '') {
   return mongoose.isValidObjectId(id);
 }
 
-// ---------- CREATE ----------
+// CREATE
 router.post('/', async (req, res) => {
   const parsed = jobSchema.safeParse(req.body);
   if (!parsed.success) {
@@ -50,8 +48,7 @@ router.post('/', async (req, res) => {
   }
 });
 
-// ---------- STATS (counts by status) ----------
-// Keep specific routes ABOVE `/:id`
+// STATS
 router.get('/_stats/summary', async (_req, res) => {
   try {
     const agg = await Job.aggregate([
@@ -64,8 +61,7 @@ router.get('/_stats/summary', async (_req, res) => {
   }
 });
 
-// ---------- LIST (filter by q + status) ----------
-// GET /api/jobs?q=text&status=Applied
+// LIST
 router.get('/', async (req, res) => {
   try {
     const { q = '', status = '' } = req.query;
@@ -87,7 +83,7 @@ router.get('/', async (req, res) => {
   }
 });
 
-// ---------- READ ONE ----------
+// READ ONE
 router.get('/:id', async (req, res) => {
   if (!isId(req.params.id)) return res.status(400).json({ error: 'Invalid id' });
   try {
@@ -99,7 +95,7 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-// ---------- UPDATE ----------
+// UPDATE
 const updateSchema = jobSchema
   .partial()
   .refine((obj) => Object.keys(obj).length > 0, { message: 'No fields to update' });
@@ -117,7 +113,7 @@ router.patch('/:id', async (req, res) => {
   try {
     const job = await Job.findByIdAndUpdate(req.params.id, parsed.data, {
       new: true,
-      runValidators: true, // enforce enum/status, etc.
+      runValidators: true,
     });
     if (!job) return res.status(404).json({ error: 'Not found' });
     return res.json(job);
@@ -126,7 +122,7 @@ router.patch('/:id', async (req, res) => {
   }
 });
 
-// ---------- DELETE ----------
+// DELETE
 router.delete('/:id', async (req, res) => {
   if (!isId(req.params.id)) return res.status(400).json({ error: 'Invalid id' });
   try {

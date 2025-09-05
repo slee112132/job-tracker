@@ -8,7 +8,6 @@ export default function Dashboard() {
   const [stats, setStats] = useState({});
   const [err, setErr] = useState('');
 
-  // Guard to avoid double-fetch in React StrictMode during dev
   const didInit = useRef(false);
   useEffect(() => {
     if (didInit.current) return;

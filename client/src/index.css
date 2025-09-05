@@ -36,25 +36,21 @@
     }
   }
   
-/* Keep the app light UI; inputs will render dark controls correctly */
 :root { color-scheme: light; }
 
 @layer base {
-  /* Make all form controls consistent and readable on dark fields */
   input, select, textarea {
     @apply font-medium bg-slate-900 text-white placeholder:text-white/60 caret-white
            border border-slate-700 rounded-lg px-3 py-2
            ring-1 ring-slate-700 shadow-inner
            focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent;
-    color-scheme: dark; /* ensures date/time pickers render light icons */
+    color-scheme: dark; 
   }
 
-  /* Improve search inputs too */
   input[type="search"] {
     @apply bg-slate-900 text-white placeholder:text-white/60;
   }
 
-  /* Make datetime picker icon visible on dark bg (WebKit) */
   input[type="datetime-local"]::-webkit-calendar-picker-indicator {
     filter: invert(1);
     opacity: .85;

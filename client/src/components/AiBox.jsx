@@ -1,4 +1,3 @@
-// client/src/components/AiBox.jsx
 import { useState } from 'react';
 import { api } from '../lib/api';
 

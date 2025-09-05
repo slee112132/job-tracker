@@ -1,7 +1,3 @@
-// server/src/policies/topic.js
-// Simple, fast allow-list check for "job search" topics.
-// You can extend with env var AI_EXTRA_TERMS="grad school, visas" etc.
-
 const BASE_TERMS = [
     // core tasks
     'job','jobs','role','position','opening','application','apply','applicant','posting',
@@ -66,7 +62,6 @@ const BASE_TERMS = [
     'campus recruiting','career fair','info session','on-campus recruiting','ocr','return offer'
   ];
   
-  // Allow project-specific terms via env (comma separated)
   const EXTRA = (process.env.AI_EXTRA_TERMS || '')
     .split(',')
     .map(s => s.trim().toLowerCase())
