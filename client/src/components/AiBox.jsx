@@ -27,27 +27,40 @@ export default function AiBox() {
   }
 
   return (
-    <div className="border rounded p-4 space-y-3">
-      <h2 className="text-lg font-semibold">Ask AI</h2>
-      <form onSubmit={onSubmit} className="flex gap-2">
+    <div className="space-y-4">
+      <form onSubmit={onSubmit} className="flex gap-3">
         <input
-          className="border rounded p-2 flex-1"
-          placeholder="Ask something…"
+          type="text"
+          className="flex-1"
+          placeholder="💬 Ask for help with resumes, interviews, offers, and more…"
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
         />
         <button
-          className="bg-black text-white rounded px-4 py-2 disabled:opacity-50"
+          type="submit"
+          className="btn-primary whitespace-nowrap"
           disabled={loading || !prompt.trim()}
         >
-          {loading ? 'Thinking…' : 'Ask'}
+          {loading ? '⏳ Thinking…' : '✨ Ask'}
         </button>
       </form>
-      {err && <p className="text-red-600 text-sm">{err}</p>}
+      
+      {err && (
+        <div className="p-4 bg-red-50 border border-red-200 rounded-xl">
+          <p className="text-red-700 text-sm font-medium">{err}</p>
+        </div>
+      )}
+      
       {answer && (
-        <pre className="whitespace-pre-wrap text-sm bg-gray-50 p-3 rounded border">
-          {answer}
-        </pre>
+        <div className="p-5 bg-gradient-to-br from-slate-50 to-primary-50/30 rounded-xl border border-slate-200/50 shadow-sm">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="text-xl">🤖</span>
+            <span className="text-sm font-semibold text-slate-700">AI Response</span>
+          </div>
+          <pre className="whitespace-pre-wrap text-sm text-slate-700 leading-relaxed font-medium">
+            {answer}
+          </pre>
+        </div>
       )}
     </div>
   );

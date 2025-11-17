@@ -7,32 +7,72 @@ import { Toaster } from 'react-hot-toast'
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 text-slate-800">
-      <header className="sticky top-0 z-40 bg-white/80 backdrop-blur border-b">
-        <div className="max-w-4xl mx-auto px-4">
-          <nav className="h-14 flex items-center justify-between">
-            <Link to="/" className="font-semibold tracking-tight text-slate-900 text-lg hover:opacity-90">
+    <div className="min-h-screen text-slate-900">
+      <header className="sticky top-0 z-40 glass border-b border-slate-200/50 shadow-sm">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <nav className="h-16 flex items-center justify-between">
+            <Link 
+              to="/" 
+              className="font-bold tracking-tight text-xl text-gradient hover:opacity-90 transition-opacity"
+            >
               JobTrack
             </Link>
-            <div className="flex items-center gap-2">
-              <NavLink to="/" end className={({isActive}) =>
-                `px-3 py-1.5 rounded-md text-sm transition ${isActive ? 'bg-slate-900 text-white':'text-slate-600 hover:text-slate-900 hover:bg-slate-100'}`
-              }>Home</NavLink>
-              <NavLink to="/dashboard" className={({isActive}) =>
-                `px-3 py-1.5 rounded-md text-sm transition ${isActive ? 'bg-slate-900 text-white':'text-slate-600 hover:text-slate-900 hover:bg-slate-100'}`
-              }>Dashboard</NavLink>
-              <NavLink to="/jobs" className={({isActive}) =>
-                `px-3 py-1.5 rounded-md text-sm transition ${isActive ? 'bg-indigo-600 text-white':'text-slate-600 hover:text-slate-900 hover:bg-indigo-50'}`
-              }>Add</NavLink>
-              <NavLink to="/discover" className={({isActive}) =>
-                `px-3 py-1.5 rounded-md text-sm transition ${isActive ? 'bg-indigo-600 text-white':'text-slate-600 hover:text-slate-900 hover:bg-indigo-50'}`
-              }>Discover</NavLink>
+            <div className="flex items-center gap-1">
+              <NavLink 
+                to="/" 
+                end 
+                className={({isActive}) =>
+                  `px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
+                    isActive 
+                      ? 'bg-gradient-to-r from-primary-600 to-primary-700 text-white shadow-md shadow-primary-500/25' 
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/50'
+                  }`
+                }
+              >
+                Home
+              </NavLink>
+              <NavLink 
+                to="/dashboard" 
+                className={({isActive}) =>
+                  `px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
+                    isActive 
+                      ? 'bg-gradient-to-r from-primary-600 to-primary-700 text-white shadow-md shadow-primary-500/25' 
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/50'
+                  }`
+                }
+              >
+                Dashboard
+              </NavLink>
+              <NavLink 
+                to="/jobs" 
+                className={({isActive}) =>
+                  `px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
+                    isActive 
+                      ? 'bg-gradient-to-r from-accent-600 to-accent-700 text-white shadow-md shadow-accent-500/25' 
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/50'
+                  }`
+                }
+              >
+                Add Job
+              </NavLink>
+              <NavLink 
+                to="/discover" 
+                className={({isActive}) =>
+                  `px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
+                    isActive 
+                      ? 'bg-gradient-to-r from-accent-600 to-accent-700 text-white shadow-md shadow-accent-500/25' 
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/50'
+                  }`
+                }
+              >
+                Discover
+              </NavLink>
             </div>
           </nav>
         </div>
       </header>
 
-      <main className="max-w-4xl mx-auto p-4">
+      <main className="max-w-6xl mx-auto p-4 sm:p-6 lg:p-8">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/dashboard" element={<Dashboard />} />
@@ -42,7 +82,31 @@ export default function App() {
         </Routes>
       </main>
 
-      <Toaster position="top-center" toastOptions={{ duration: 2800, style: { borderRadius: '10px', background: '#111827', color: '#fff' } }} />
+      <Toaster 
+        position="top-center" 
+        toastOptions={{ 
+          duration: 2800, 
+          style: { 
+            borderRadius: '12px', 
+            background: 'linear-gradient(135deg, #1e293b 0%, #0f172a 100%)', 
+            color: '#fff',
+            padding: '16px',
+            boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.2)',
+          },
+          success: {
+            iconTheme: {
+              primary: '#10b981',
+              secondary: '#fff',
+            },
+          },
+          error: {
+            iconTheme: {
+              primary: '#ef4444',
+              secondary: '#fff',
+            },
+          },
+        }} 
+      />
     </div>
   )
 }

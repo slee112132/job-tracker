@@ -20,14 +20,15 @@ function toLocalDatetimeInput(v) {
 }
 
 function StatusPill({ status }) {
-  const tone = {
-    Applied:   'bg-sky-50 text-sky-700 ring-sky-200',
-    Interview: 'bg-amber-50 text-amber-700 ring-amber-200',
-    Offer:     'bg-emerald-50 text-emerald-700 ring-emerald-200',
-    Rejected:  'bg-rose-50 text-rose-700 ring-rose-200',
-  }[status] || 'bg-slate-50 text-slate-700 ring-slate-200';
+  const config = {
+    Applied:   { bg: 'bg-sky-50', text: 'text-sky-700', ring: 'ring-sky-200', gradient: 'from-sky-500 to-cyan-500' },
+    Interview: { bg: 'bg-amber-50', text: 'text-amber-700', ring: 'ring-amber-200', gradient: 'from-amber-500 to-orange-500' },
+    Offer:     { bg: 'bg-emerald-50', text: 'text-emerald-700', ring: 'ring-emerald-200', gradient: 'from-emerald-500 to-teal-500' },
+    Rejected:  { bg: 'bg-rose-50', text: 'text-rose-700', ring: 'ring-rose-200', gradient: 'from-rose-500 to-pink-500' },
+  }[status] || { bg: 'bg-slate-50', text: 'text-slate-700', ring: 'ring-slate-200', gradient: 'from-slate-500 to-slate-600' };
   return (
-    <span className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium ring-1 ${tone}`}>
+    <span className={`status-badge ${config.bg} ${config.text} ${config.ring}`}>
+      <span className={`w-1.5 h-1.5 rounded-full bg-gradient-to-r ${config.gradient}`} />
       {status}
     </span>
   );
@@ -35,8 +36,8 @@ function StatusPill({ status }) {
 
 function Field({ label, children, hint }) {
   return (
-    <label className="grid gap-1">
-      <span className="text-xs font-medium text-slate-700">{label}</span>
+    <label className="grid gap-2">
+      <span className="text-sm font-semibold text-slate-700">{label}</span>
       {children}
       {hint && <span className="text-xs text-slate-500">{hint}</span>}
     </label>
@@ -92,20 +93,27 @@ function JobForm({ onSaved, editing }) {
   }
 
   return (
-    <form onSubmit={submit} className="grid gap-3 bg-white p-4 rounded-2xl ring-1 ring-slate-200 shadow-sm">
-      <div className="flex items-start justify-between">
-        <h2 className="text-base font-semibold">Add / Edit Job</h2>
-        {editing?._id && <span className="text-xs text-slate-500">Editing: {editing.company}</span>}
+    <form onSubmit={submit} className="card p-6 animate-scale-in">
+      <div className="flex items-start justify-between mb-6">
+        <h2 className="text-xl font-bold text-slate-900">
+          {editing?._id ? '✏️ Edit Job' : '➕ Add New Job'}
+        </h2>
+        {editing?._id && (
+          <span className="text-xs font-medium text-slate-500 bg-slate-100 px-3 py-1.5 rounded-lg">
+            Editing: {editing.company}
+          </span>
+        )}
       </div>
 
       {err && (
-        <p className="text-red-700 bg-red-50 border border-red-200 rounded p-2 text-sm">{err}</p>
+        <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded-xl">
+          <p className="text-red-700 text-sm font-medium">{err}</p>
+        </div>
       )}
 
-      <div className="grid md:grid-cols-2 gap-3">
+      <div className="grid md:grid-cols-2 gap-4">
         <Field label="Company">
           <input
-            className="rounded-md border-slate-300 focus:border-slate-400 focus:ring-slate-400"
             placeholder="e.g., Acme Corp"
             value={f.company}
             onChange={(e) => setF({ ...f, company: e.target.value })}
@@ -114,7 +122,6 @@ function JobForm({ onSaved, editing }) {
 
         <Field label="Position">
           <input
-            className="rounded-md border-slate-300 focus:border-slate-400 focus:ring-slate-400"
             placeholder="e.g., Software Engineer"
             value={f.position}
             onChange={(e) => setF({ ...f, position: e.target.value })}
@@ -123,7 +130,6 @@ function JobForm({ onSaved, editing }) {
 
         <Field label="Status">
           <select
-            className="rounded-md border-slate-300 focus:border-slate-400 focus:ring-slate-400"
             value={f.status}
             onChange={(e) => setF({ ...f, status: e.target.value })}
           >
@@ -136,7 +142,6 @@ function JobForm({ onSaved, editing }) {
         <Field label="Interview (optional)" hint="When is/was the interview?">
           <input
             type="datetime-local"
-            className="rounded-md border-slate-300 focus:border-slate-400 focus:ring-slate-400"
             value={f.interviewAt}
             onChange={(e) => setF({ ...f, interviewAt: e.target.value })}
           />
@@ -145,7 +150,6 @@ function JobForm({ onSaved, editing }) {
         <Field label="Applied (optional)">
           <input
             type="datetime-local"
-            className="rounded-md border-slate-300 focus:border-slate-400 focus:ring-slate-400"
             value={f.appliedAt}
             onChange={(e) => setF({ ...f, appliedAt: e.target.value })}
           />
@@ -153,7 +157,7 @@ function JobForm({ onSaved, editing }) {
 
         <Field label="Notes">
           <textarea
-            className="rounded-md border-slate-300 focus:border-slate-400 focus:ring-slate-400"
+            className="resize-none"
             placeholder="Context, contacts, next steps…"
             value={f.notes}
             onChange={(e) => setF({ ...f, notes: e.target.value })}
@@ -162,12 +166,12 @@ function JobForm({ onSaved, editing }) {
         </Field>
       </div>
 
-      <div className="flex gap-2 justify-end">
+      <div className="flex gap-3 justify-end mt-6">
         <button
           type="submit"
-          className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 text-white px-4 py-2 hover:bg-indigo-700 active:scale-[.98] transition"
+          className="btn-primary"
         >
-          {editing?._id ? 'Update' : 'Add job'}
+          {editing?._id ? '💾 Update Job' : '✨ Add Job'}
         </button>
       </div>
     </form>
@@ -216,19 +220,23 @@ export default function Jobs() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-fade-in">
       {/* Filters */}
-      <section className="bg-white p-4 rounded-2xl ring-1 ring-slate-200 shadow-sm">
-        <h2 className="text-base font-semibold mb-3">Your Jobs</h2>
+      <section className="card p-6">
+        <h2 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+          <span>📋</span>
+          Your Jobs
+        </h2>
         <div className="flex flex-col md:flex-row gap-3">
           <input
-            className="flex-1 rounded-md border-slate-300 focus:border-slate-400 focus:ring-slate-400"
-            placeholder="Search company, position, notes…"
+            type="search"
+            className="flex-1"
+            placeholder="🔍 Search company, position, notes…"
             value={q}
             onChange={(e) => setQ(e.target.value)}
           />
           <select
-            className="rounded-md border-slate-300 focus:border-slate-400 focus:ring-slate-400"
+            className="md:w-48"
             value={status}
             onChange={(e) => setStatus(e.target.value)}
           >
@@ -239,55 +247,81 @@ export default function Jobs() {
           </select>
           <button
             onClick={load}
-            className="rounded-lg bg-slate-900 text-white px-4 py-2 hover:bg-slate-800 active:scale-[.98] transition"
+            className="btn-secondary whitespace-nowrap"
           >
-            Filter
+            🔍 Filter
           </button>
         </div>
-        {loadErr && <p className="text-red-700 bg-red-50 border border-red-200 rounded mt-3 p-2 text-sm">{loadErr}</p>}
+        {loadErr && (
+          <div className="mt-4 p-4 bg-red-50 border border-red-200 rounded-xl">
+            <p className="text-red-700 text-sm font-medium">{loadErr}</p>
+          </div>
+        )}
       </section>
 
       {/* Form */}
       <JobForm onSaved={load} editing={editing} />
 
       {/* List */}
-      <ul className="grid gap-3">
+      <ul className="grid gap-4">
         {jobs.length === 0 ? (
-          <li className="bg-white p-6 rounded-2xl ring-1 ring-slate-200 shadow-sm text-center text-slate-600">
-            <div className="text-3xl mb-2">🗂️</div>
-            <p>No jobs yet. Add your first application above.</p>
+          <li className="card p-12 text-center">
+            <div className="text-5xl mb-4">🗂️</div>
+            <p className="text-lg text-slate-600 font-medium">No jobs yet.</p>
+            <p className="text-sm text-slate-500 mt-1">Add your first application above to get started!</p>
           </li>
         ) : (
-          jobs.map((j) => (
+          jobs.map((j, i) => (
             <li
               key={j._id}
-              className="bg-white p-4 rounded-2xl ring-1 ring-slate-200 shadow-sm hover:shadow-md transition"
+              className="card p-5 hover:scale-[1.01] transition-all duration-300 animate-slide-up"
+              style={{ animationDelay: `${i * 50}ms` }}
             >
-              <div className="flex items-start justify-between gap-3">
-                <div className="space-y-1">
-                  <p className="font-semibold text-slate-900">
-                    {j.company} — {j.position}
-                  </p>
-                  <div className="flex flex-wrap items-center gap-2 text-sm text-slate-600">
-                    <StatusPill status={j.status} />
-                    <span>Applied: {j.appliedAt ? new Date(j.appliedAt).toLocaleDateString() : '—'}</span>
-                    {j.interviewAt && <span>• Interview: {new Date(j.interviewAt).toLocaleString()}</span>}
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex-1 space-y-2">
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">
+                      {j.company.charAt(0).toUpperCase()}
+                    </div>
+                    <div className="flex-1">
+                      <p className="font-bold text-lg text-slate-900">
+                        {j.company}
+                      </p>
+                      <p className="text-slate-600 font-medium">{j.position}</p>
+                    </div>
                   </div>
-                  {j.notes && <p className="text-sm text-slate-600/90 mt-1">{j.notes}</p>}
+                  <div className="flex flex-wrap items-center gap-2 text-sm">
+                    <StatusPill status={j.status} />
+                    {j.appliedAt && (
+                      <span className="text-slate-500">
+                        📅 Applied: {new Date(j.appliedAt).toLocaleDateString()}
+                      </span>
+                    )}
+                    {j.interviewAt && (
+                      <span className="text-slate-500">
+                        🗓️ Interview: {new Date(j.interviewAt).toLocaleString()}
+                      </span>
+                    )}
+                  </div>
+                  {j.notes && (
+                    <p className="text-sm text-slate-600 bg-slate-50 rounded-lg p-3 mt-2 leading-relaxed">
+                      {j.notes}
+                    </p>
+                  )}
                 </div>
 
                 <div className="flex gap-2 shrink-0">
                   <button
                     onClick={() => setEditing(j)}
-                    className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 transition"
+                    className="btn-ghost"
                   >
-                    Edit
+                    ✏️ Edit
                   </button>
                   <button
                     onClick={() => del(j._id)}
-                    className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white transition"
+                    className="px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-rose-700 text-white font-medium shadow-md shadow-rose-500/25 hover:from-rose-700 hover:to-rose-800 hover:shadow-lg transition-all duration-200 active:scale-[0.98]"
                   >
-                    Delete
+                    🗑️
                   </button>
                 </div>
               </div>
